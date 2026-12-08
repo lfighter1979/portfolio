@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ✏️ 【替換】網頁標題與描述（SEO） -->
+<title>影音行銷與視覺創作者｜閔滄</title>
+<meta name="description" content="影音行銷企劃、影片剪輯、社群影音創作者的個人作品集。">
+<style>
+/* ===== 配色：改這裡就能換整站色調 ===== */
+:root{
+  --bg:#f7f5f1; --surface:#ffffff; --text:#1d1d22; --muted:#6b6b76;
+  --accent:#c8553d; --accent2:#2f6f73; --border:#e4e0d8;
+  --shadow:0 8px 30px rgba(0,0,0,.08);
+}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --surface:#181b22; --text:#eceae6; --muted:#9a9aa6;
+  --accent:#ff7a59; --accent2:#5fc2c7; --border:#2a2e38;
+  --shadow:0 8px 30px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.7;transition:background .3s,color .3s}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,92%);margin:0 auto}
+section{padding:88px 0}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:40px}
+.eyebrow{color:var(--accent);letter-spacing:.2em;font-size:.8rem;font-weight:700;text-transform:uppercase}
+
+/* ===== 導覽列 ===== */
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;letter-spacing:.05em}
+.links{display:flex;gap:22px;align-items:center;font-size:.95rem}
+.links a:hover{color:var(--accent)}
+#themeBtn{background:none;border:1px solid var(--border);color:var(--text);width:38px;height:38px;
+  border-radius:50%;cursor:pointer;font-size:1rem}
+@media(max-width:640px){.links a.hide-m{display:none}}
+
+/* ===== Hero ===== */
+.hero{min-height:88vh;display:flex;align-items:center;
+  background:radial-gradient(1000px 500px at 85% 10%,color-mix(in srgb,var(--accent) 22%,transparent),transparent),
+             radial-gradient(800px 500px at 0% 100%,color-mix(in srgb,var(--accent2) 22%,transparent),transparent)}
+.hero h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.2;margin:14px 0 20px}
+.hero h1 span{color:var(--accent)}
+.hero p{max-width:620px;color:var(--muted);font-size:1.1rem;margin-bottom:32px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:13px 28px;border-radius:999px;font-weight:700;border:2px solid var(--accent);
+  transition:transform .2s,background .2s;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--text)}
+
+/* ===== About ===== */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+.card h3{margin-bottom:12px}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.badge{padding:6px 14px;border-radius:999px;font-size:.85rem;border:1px solid var(--border);
+  background:color-mix(in srgb,var(--accent2) 12%,transparent)}
+.skills li{list-style:none;margin-bottom:8px}
+.skills li::before{content:"▹ ";color:var(--accent)}
+
+/* ===== 影片 Grid ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.video{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+/* 16:9 比例容器：手機不會超出螢幕 */
+.ratio{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.ratio iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .body{padding:22px}
+.video h3{margin-bottom:10px}
+.highlight{background:color-mix(in srgb,var(--accent) 10%,transparent);border-left:3px solid var(--accent);
+  padding:10px 14px;border-radius:8px;font-size:.92rem;margin:12px 0}
+.tag{display:inline-block;font-size:.78rem;padding:3px 10px;margin:4px 6px 0 0;border-radius:6px;
+  background:var(--border);color:var(--muted)}
+
+/* ===== 畫廊 ===== */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.shot{position:relative;border-radius:16px;overflow:hidden;cursor:zoom-in;aspect-ratio:4/3;
+  background:var(--surface);border:1px solid var(--border)}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.shot:hover img{transform:scale(1.08)}
+.shot .cap{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;color:#fff;
+  background:linear-gradient(transparent,rgba(0,0,0,.8));transform:translateY(40%);opacity:0;transition:.35s}
+.shot:hover .cap,.shot:focus .cap{transform:none;opacity:1}
+.cap b{display:block}.cap small{opacity:.85}
+@media(hover:none){.shot .cap{transform:none;opacity:1}} /* 手機直接顯示說明 */
+
+/* Lightbox */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;
+  z-index:100;flex-direction:column;padding:20px}
+#lb.open{display:flex}
+#lb img{max-height:78vh;max-width:96vw;object-fit:contain;border-radius:8px}
+#lbCap{color:#fff;margin-top:14px;text-align:center;max-width:700px}
+#lb button{position:absolute;background:none;border:0;color:#fff;font-size:2.2rem;cursor:pointer;padding:10px}
+#lbClose{top:14px;right:18px}#lbPrev{left:10px;top:50%}#lbNext{right:10px;top:50%}
+
+/* ===== 聯絡 ===== */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media(max-width:800px){.contact{grid-template-columns:1fr}}
+.clist a{display:block;padding:12px 0;border-bottom:1px solid var(--border)}
+.clist a:hover{color:var(--accent)}
+form{display:grid;gap:14px}
+input,textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border);
+  background:var(--bg);color:var(--text);font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--accent)}
+footer{text-align:center;color:var(--muted);padding:32px 0;border-top:1px solid var(--border);font-size:.9rem}
+
+/* 捲動淡入 */
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ===== 導覽列 ===== -->
+<nav><div class="container nav-in">
+  <a href="#top" class="logo">YOUR<span style="color:var(--accent)">.</span>NAME</a> <!-- ✏️ 【替換】Logo 文字 -->
+  <div class="links">
+    <a class="hide-m" href="#about">關於我</a>
+    <a href="#videos">影音</a>
+    <a href="#gallery">攝影</a>
+    <a href="#contact">聯繫</a>
+    <button id="themeBtn" aria-label="切換深淺色">🌓</button>
+  </div>
+</div></nav>
+
+<!-- ===== 1. Hero ===== -->
+<header class="hero" id="top"><div class="container">
+  <div class="eyebrow">Video Marketing · Editing · Creator</div>
+  <!-- ✏️ 【替換】標題與名字 -->
+  <h1>影音行銷與視覺創作者<br>｜ <span>閔滄</span></h1>
+  <!-- ✏️ 【替換】個人簡介（建議 2–3 句） -->
+  <p>我擅長把品牌故事轉化為有溫度、能被記住的影像。從企劃腳本、拍攝剪輯到社群發佈與成效分析，
+     一人完成完整的影音行銷流程。</p>
+  <div class="btns">
+    <a class="btn primary" href="#videos">觀看作品</a>
+    <a class="btn ghost" href="#contact">聯繫我</a>
+  </div>
+</div></header>
+
+<!-- ===== 2. About ===== -->
+<section id="about"><div class="container reveal">
+  <div class="eyebrow">About</div><h2>關於我</h2>
+  <p class="sub">泰山職訓場數位影音創意與行銷班結訓 · 正在尋找影音企劃／剪輯／數位行銷相關職缺</p>
+  <div class="about">
+    <div class="card">
+      <h3>個人簡歷</h3>
+      <!-- ✏️ 【替換】個人簡歷 -->
+      <p>完成「數位影音創音與行銷班」完整訓練，具備從洞察目標受眾、撰寫腳本、拍攝剪輯到社群投放的實戰經驗。
+         重視數據與創意並行，習慣用觀眾留存率與互動數據持續優化內容。</p>
+      <ul class="skills" style="margin-top:16px">
+        <!-- ✏️ 【替換】核心技能 -->
+        <li>影音剪輯與後製（DaVinci Resolve）</li>
+        <li>企劃腳本撰寫與分鏡設計</li>
+        <li>社群行銷與文案撰寫</li>
+        <li>攝影、燈光與影像後製</li>
+        <li>獲得攝影丙級技術士證</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>軟體技能</h3>
+      <div class="badges">
+        <!-- ✏️ 【替換/增減】軟體標籤 -->
+        <span class="badge">DaVinci Resolve</span>
+        <span class="badge">Lightroom</span><span class="badge">Canva</span>
+        <span class="badge">YouTube Studio</span><span class="badge">Meta 商業工具</span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===== 3. Video Projects ===== -->
+<section id="videos" style="background:color-mix(in srgb,var(--surface) 55%,var(--bg))"><div class="container reveal">
+  <div class="eyebrow">Video Projects</div><h2>影音作品</h2>
+  <p class="sub">每支作品都附上行銷思維與成效</p>
+  <div class="grid">
+
+    <!-- ▼ 影片 1：只要替換 YouTube ID（youtu.be/ 後面那串）、標題、亮點、標籤 -->
+    <article class="video">
+      <div class="ratio">
+        <iframe src="https://www.youtube.com/embed/6AvcwJeqspM" title="影片 1" loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="body">
+        <h3>綠幕 作業</h3> <!-- ✏️ 【替換】 -->
+        <p>採用御劍飛行、舞台人員憑空出現、瑪琍歐水管為主題，完成綠幕作業（企劃／拍攝／剪輯）。</p>
+        <div class="highlight">📈 <b>行銷亮點：</b>曝光 00,000 次｜平均觀看率 00%｜互動率 0.0%</div> <!-- ✏️ 【替換】真實數據 -->
+        <span class="tag">DaVinci Resolve</span><span class="tag">腳本企劃</span><span class="tag">調色</span>
+      </div>
+    </article>
+
+    <!-- ▼ 影片 2 -->
+    <article class="video">
+      <div class="ratio">
+        <iframe src="https://www.youtube.com/embed/HyvNGTVlkSQ" title="影片 2" loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="body">
+        <h3>故事行銷企劃簡報影片 作業</h3>
+        <p>本影片為「影音編輯(故事行銷企劃簡報影片)」作業。</p>
+        <div class="highlight">🎯 <b>行銷亮點：</b>導流點擊 000 次｜轉換率 0.0%｜訂閱成長 +00</div>
+        <span class="tag">DaVinci Resolve</span><span class="tag">音效設計</span><span class="tag">社群短影音</span>
+      </div>
+    </article>
+
+    <!-- 需要更多影片：複製整個 <article class="video"> 區塊即可 -->
+  </div>
+</div></section>
+
+<!-- ===== 4. Gallery ===== -->
+<section id="gallery"><div class="container reveal">
+  <div class="eyebrow">Photography &amp; Graphic</div><h2>攝影與平面作品</h2>
+  <p class="sub">點擊圖片可放大觀看</p>
+  <div class="gallery" id="gal">
+    <!-- 注意：檔名大小寫須與 images 資料夾內完全一致（GitHub Pages 區分大小寫） -->
+    <!-- ✏️ 【替換】data-title 與 data-desc 為你的主題與攝影概念 -->
+    <figure class="shot" tabindex="0" data-title="Iridescence 虹彩" data-desc="以彩虹色塊與重複的飛鳥圖樣，營造視覺節奏與品牌識別感的平面設計。">
+      <img src="images/photo01.jpg" alt="彩虹色塊與飛鳥圖樣的平面設計 Iridescence" loading="lazy">
+      <figcaption class="cap"><b>Iridescence 虹彩</b><small>平面設計｜色彩與重複構圖</small></figcaption>
+    </figure>
+    <figure class="shot" tabindex="0" data-title="光繪蝶翼" data-desc="長曝光搭配光棒揮舞軌跡，在黑色背景中畫出藍色蝶翼，人物成為畫面的核心。">
+      <img src="images/photo02.JPG" alt="長曝光光繪：藍色蝶翼與持光棒的人物" loading="lazy">
+      <figcaption class="cap"><b>光繪蝶翼</b><small>長曝光攝影｜光繪創作</small></figcaption>
+    </figure>
+    <figure class="shot" tabindex="0" data-title="多重曝光・動態武姿" data-desc="多重曝光記錄連續動作，讓一個人同時出現在畫面不同位置，呈現動作的時間感。">
+      <img src="images/photo03.JPG" alt="多重曝光：連續武術動作" loading="lazy">
+      <figcaption class="cap"><b>多重曝光・動態武姿</b><small>多重曝光｜動態攝影</small></figcaption>
+    </figure>
+    <figure class="shot" tabindex="0" data-title="睡眠數據靜物" data-desc="以手機、智慧手錶、眼鏡與花卉構成的生活風格靜物，探討科技與日常的關係。">
+      <img src="images/photo04.JPG" alt="手機睡眠數據、智慧手錶、眼鏡與花卉靜物" loading="lazy">
+      <figcaption class="cap"><b>睡眠數據靜物</b><small>產品靜物｜生活風格</small></figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<!-- Lightbox -->
+<div id="lb" role="dialog" aria-modal="true">
+  <button id="lbClose" aria-label="關閉">×</button>
+  <button id="lbPrev" aria-label="上一張">‹</button>
+  <img id="lbImg" alt="">
+  <button id="lbNext" aria-label="下一張">›</button>
+  <div id="lbCap"></div>
+</div>
+
+<!-- ===== 5. Contact ===== -->
+<section id="contact" style="background:color-mix(in srgb,var(--surface) 55%,var(--bg))"><div class="container reveal">
+  <div class="eyebrow">Contact</div><h2>聯繫我</h2>
+  <p class="sub">期待與你合作，歡迎來信聊聊</p>
+  <div class="contact">
+    <div class="card clist">
+      <!-- ✏️ 【替換】所有聯絡資訊 -->
+      <a href="mailto:you@example.com">✉️ you@example.com</a>
+      <a href="tel:+886900000000">📞 +886 900 000 000</a>
+      <a href="https://www.linkedin.com/in/your-id" target="_blank" rel="noopener">💼 LinkedIn</a>
+      <a href="https://www.youtube.com/@your-channel" target="_blank" rel="noopener">▶️ YouTube 頻道</a>
+      <a href="https://github.com/your-id" target="_blank" rel="noopener">🐙 GitHub</a>
+    </div>
+    <!-- 表單：按送出會開啟訪客的郵件軟體（純靜態網站，不需後端） -->
+    <form class="card" id="form">
+      <input id="fn" placeholder="你的名字" required>
+      <input id="fe" type="email" placeholder="你的 Email" required>
+      <textarea id="fm" rows="5" placeholder="想聊聊的內容…" required></textarea>
+      <button class="btn primary" type="submit">寄送訊息</button>
+    </form>
+  </div>
+</div></section>
+
+<footer>© <span id="yr"></span> 你的名字 · Video Marketing Portfolio</footer>
+
+<script>
+/* ===== 深淺色切換（記住選擇） ===== */
+const root=document.documentElement;
+try{const s=localStorage.getItem('theme');
+  if(s)root.dataset.theme=s;
+  else if(matchMedia('(prefers-color-scheme: dark)').matches)root.dataset.theme='dark';}catch(e){}
+document.getElementById('themeBtn').onclick=()=>{
+  const n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;
+  try{localStorage.setItem('theme',n)}catch(e){}
+};
+
+/* ===== Lightbox ===== */
+const shots=[...document.querySelectorAll('.shot')];
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+let cur=0;
+function show(i){cur=(i+shots.length)%shots.length;const s=shots[cur];
+  lbImg.src=s.querySelector('img').src;lbImg.alt=s.querySelector('img').alt;
+  lbCap.innerHTML='<b>'+s.dataset.title+'</b><br><small>'+s.dataset.desc+'</small>';lb.classList.add('open');}
+const close=()=>lb.classList.remove('open');
+shots.forEach((s,i)=>{s.onclick=()=>show(i);s.onkeydown=e=>{if(e.key==='Enter')show(i)}});
+document.getElementById('lbClose').onclick=close;
+document.getElementById('lbPrev').onclick=()=>show(cur-1);
+document.getElementById('lbNext').onclick=()=>show(cur+1);
+lb.onclick=e=>{if(e.target===lb)close()};
+document.onkeydown=e=>{if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)};
+
+/* ===== 捲動淡入 ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===== 聯絡表單 → mailto ===== */
+document.getElementById('form').onsubmit=e=>{e.preventDefault();
+  const to='you@example.com'; // ✏️ 【替換】收信信箱
+  const sub=encodeURIComponent('作品集聯繫：'+fn.value);
+  const body=encodeURIComponent(fm.value+'\n\n— '+fn.value+' ('+fe.value+')');
+  location.href='mailto:'+to+'?subject='+sub+'&body='+body;};
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
